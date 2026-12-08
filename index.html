@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز السعادة للمنظفات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0284c7;
+            --dark-blue: #0369a1;
+            --soft-pink: #ec4899;
+            --dark-pink: #be185d;
+            --accent-rose: #e11d48;
+            --light-bg: #f0f9ff;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 105px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--soft-pink));
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.2);
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.96;
+            font-weight: 600;
+        }
+
+        .top-cart-btn {
+            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--dark-blue);
+            border: none;
+            padding: 9px 20px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .top-cart-btn:hover {
+            transform: translateY(-2px);
+            background: #ffffff;
+        }
+
+        .cart-badge-count {
+            background: var(--soft-pink);
+            color: white;
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* شريط العروض والخدمات والعنوان المتحرك */
+        .promo-ticker-wrap {
+            background: white;
+            border: 1.5px solid #bae6fd;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.1);
+            overflow: hidden;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .promo-ticker-track {
+            display: flex;
+            width: max-content;
+            padding: 11px 0;
+            animation: tickerScroll 36s linear infinite;
+        }
+
+        .promo-ticker-wrap:hover .promo-ticker-track {
+            animation-play-state: paused;
+        }
+
+        .promo-ticker-group {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .promo-ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            padding: 0 14px;
+            white-space: nowrap;
+        }
+
+        .promo-ticker-item.address-highlight {
+            color: var(--accent-rose);
+        }
+
+        .promo-ticker-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--soft-pink));
+            flex-shrink: 0;
+        }
+
+        .promo-ticker-dot.address-dot {
+            background: var(--accent-rose);
+        }
+
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        .hint-text {
+            text-align: center;
+            color: var(--dark-blue);
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 22px 18px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 12px 25px rgba(2, 132, 199, 0.15);
+        }
+
+        .product-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            background: var(--light-bg);
+            width: 65px;
+            height: 65px;
+            line-height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .product-price-tag {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--dark-pink);
+            margin-bottom: 12px;
+        }
+
+        .view-btn {
+            background: var(--light-bg);
+            color: var(--primary-blue);
+            border: none;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .product-card:hover .view-btn {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 24px;
+            padding: 28px 22px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.25s ease;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 18px;
+            background: #f1f5f9;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        .close-btn:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .modal-price {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-blue), var(--soft-pink));
+            color: white;
+            font-size: 1.15rem;
+            font-weight: 800;
+            padding: 6px 22px;
+            border-radius: 30px;
+            margin-bottom: 14px;
+        }
+
+        .modal-specs {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 13px;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .quantity-box {
+            background: #f0f9ff;
+            border: 1.5px solid #bae6fd;
+            border-radius: 16px;
+            padding: 13px 14px;
+            margin-bottom: 14px;
+        }
+
+        .quantity-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .quantity-label {
+            font-weight: 800;
+            color: var(--dark-blue);
+            font-size: 0.95rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: none;
+            background: var(--primary-blue);
+            color: white;
+            font-size: 1.15rem;
+            font-weight: 800;
+            cursor: pointer;
+            line-height: 1;
+            transition: 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: var(--dark-blue);
+        }
+
+        .qty-input {
+            width: 72px;
+            height: 34px;
+            border: 1.5px solid #7dd3fc;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            background: white;
+            outline: none;
+        }
+
+        .qty-input:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 8px;
+            border-top: 1px dashed #93c5fd;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .total-amount {
+            color: var(--dark-pink);
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: 0.2s;
+            box-shadow: 0 6px 15px rgba(2, 132, 199, 0.22);
+        }
+
+        .add-to-cart-btn:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        .secondary-cart-btn {
+            width: 100%;
+            background: #f0f9ff;
+            color: var(--dark-blue);
+            border: 1.5px solid #7dd3fc;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-bottom: 16px;
+            transition: 0.2s;
+        }
+
+        .secondary-cart-btn:hover {
+            background: #e0f2fe;
+        }
+
+        .shamcash-box {
+            background: #fdf2f8;
+            border: 1.5px solid #f9a8d4;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .shamcash-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .shamcash-badge {
+            background: var(--dark-pink);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        .qr-wrapper {
+            background: white;
+            border: 1px solid #fbcfe8;
+            border-radius: 14px;
+            padding: 10px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .qr-wrapper img {
+            width: 165px;
+            height: 165px;
+            object-fit: contain;
+            display: block;
+            border-radius: 8px;
+            cursor: zoom-in;
+        }
+
+        .qr-caption {
+            font-size: 0.78rem;
+            color: var(--dark-pink);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .shamcash-account-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            border: 1px dashed var(--soft-pink);
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin: 8px 0;
+            gap: 8px;
+        }
+
+        .shamcash-number {
+            font-weight: 700;
+            color: var(--dark-blue);
+            font-size: 0.82rem;
+            direction: ltr;
+            word-break: break-all;
+            text-align: left;
+            font-family: monospace;
+        }
+
+        .copy-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            background: var(--dark-blue);
+        }
+
+        .shamcash-note {
+            font-size: 0.84rem;
+            color: #475569;
+            line-height: 1.55;
+            text-align: right;
+        }
+
+        .receipt-alert {
+            margin-top: 8px;
+            background: #fff1f2;
+            border: 1px solid #fda4af;
+            color: #9f1239;
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            text-align: right;
+            line-height: 1.5;
+        }
+
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1ebe5d;
+        }
+
+        .cart-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+            text-align: right;
+        }
+
+        .cart-empty-state {
+            background: #f8fafc;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 24px 16px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .cart-item-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .cart-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-item-name {
+            font-weight: 800;
+            color: var(--text-dark);
+            font-size: 0.98rem;
+        }
+
+        .cart-remove-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cart-remove-btn:hover {
+            background: #fecaca;
+        }
+
+        .cart-item-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .cart-item-subtotal {
+            font-weight: 800;
+            color: var(--dark-pink);
+            font-size: 0.95rem;
+        }
+
+        .cart-summary-box {
+            background: #f0f9ff;
+            border: 1.5px solid #bae6fd;
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            text-align: right;
+        }
+
+        .cart-summary-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .cart-summary-line:last-child {
+            margin-bottom: 0;
+            padding-top: 6px;
+            border-top: 1px dashed #93c5fd;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--dark-pink);
+        }
+
+        .floating-cart-bar {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 680px;
+            background: linear-gradient(135deg, var(--dark-blue), var(--dark-pink));
+            color: white;
+            border-radius: 20px;
+            padding: 12px 18px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+            z-index: 900;
+        }
+
+        .floating-cart-bar.active {
+            display: flex;
+            animation: slideUp 0.25s ease;
+        }
+
+        .floating-cart-info {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+            line-height: 1.3;
+        }
+
+        .floating-cart-title {
+            font-weight: 800;
+            font-size: 0.98rem;
+        }
+
+        .floating-cart-sub {
+            font-size: 0.84rem;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+
+        .floating-cart-open-btn {
+            background: white;
+            color: var(--dark-blue);
+            border: none;
+            padding: 9px 16px;
+            border-radius: 13px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .toast-banner {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #0f172a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            z-index: 2500;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .qr-zoom-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .qr-zoom-overlay.active {
+            display: flex;
+        }
+
+        .qr-zoom-box {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 340px;
+            width: 100%;
+        }
+
+        .qr-zoom-box img {
+            width: 100%;
+            max-width: 270px;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+            margin: 0 auto 12px;
+        }
+
+        .qr-close-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        footer {
+            max-width: 1100px;
+            margin: 45px auto 0;
+            padding: 25px 20px;
+            background: white;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        footer h3 {
+            color: var(--dark-blue);
+            margin-bottom: 12px;
+        }
+
+        .footer-contact-info {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .social-icon-btn:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        .social-icon-btn svg {
+            width: 26px;
+            height: 26px;
+            fill: currentColor;
+        }
+
+        .btn-wa { background: #25D366; }
+        .btn-fb { background: #1877F2; }
+        .btn-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toast-banner" id="toastBanner">تمت الإضافة إلى السلة ✓</div>
+
+    <header>
+        <h1>مركز السعادة للمنظفات</h1>
+        <p>اهلا وسهلا بكم في متجرنا الالكتروني</p>
+        <button type="button" class="top-cart-btn" onclick="openCartModal()">
+            <span>🛒 سلة المشتريات</span>
+            <span class="cart-badge-count" id="headerCartCount">0</span>
+        </button>
+    </header>
+
+    <div class="container">
+        <div class="promo-ticker-wrap" aria-label="إعلانات وعروض وعنوان مركز السعادة">
+            <div class="promo-ticker-track">
+                <div class="promo-ticker-group">
+                    <span class="promo-ticker-item"><span class="promo-ticker-dot"></span>يوجد لدينا في المركز كافة انواع المنظفات لكافة الشركة و كافة أنواع المحارم</span>
+                    <span class="promo-ticker-item"><span class="promo-ticker-dot"></span>مدار - نورا - افتر - كرمل - برافو - ليتس</span>
+                    <span class="promo-ticker-item"><span class="promo-ticker-dot"></span>عروضنا دائمة</span>
+                    <span class="promo-ticker-item"><span class="promo-ticker-dot"></span>منتجاتنا مكفولة</span>
+                    <span class="promo-ticker-item"><span class="promo-ticker-dot"></span>بنكبر بمحبتكم</span>
+                    <span class="promo-ticker-item"><span class="promo-ticker-dot"></span>نعمل لخدمتكم</span>
+                    <span class="promo-ticker-item address-highlight"><span class="promo-ticker-dot address-dot"></span>العنوان: صافيتا - قبل نزلت الكراج - مقابل ملحمة الدريكيش - دخلة غزالة لحلاوة الجبن</span>
+                </div>
+                <div class="promo-ticker-group" aria-hidden="true">
+                    <span class="promo-ticker-item"><span class="promo-ticker-dot"></span>يوجد لدينا في المركز كافة انواع المنظفات لكافة الشركة و كافة أنواع المحارم</span>
+                    <span class="promo-ticker-item"><span class="promo-ticker-dot"></span>مدار - نورا - افتر - كرمل - برافو - ليتس</span>
+                    <span class="promo-ticker-item"><span class="promo-ticker-dot"></span>عروضنا دائمة</span>
+                    <span class="promo-ticker-item"><span class="promo-ticker-dot"></span>منتجاتنا مكفولة</span>
+                    <span class="promo-ticker-item"><span class="promo-ticker-dot"></span>بنكبر بمحبتكم</span>
+                    <span class="promo-ticker-item"><span class="promo-ticker-dot"></span>نعمل لخدمتكم</span>
+                    <span class="promo-ticker-item address-highlight"><span class="promo-ticker-dot address-dot"></span>العنوان: صافيتا - قبل نزلت الكراج - مقابل ملحمة الدريكيش - دخلة غزالة لحلاوة الجبن</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hint-text">👆 اضغط على أي منتج لتحديد الوزن وإضافته إلى السلة، ثم أرسل كافة طلباتك دفعة واحدة</div>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <div class="modal-overlay" id="productModal" onclick="closeModalOnOutside(event)">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <div class="modal-icon" id="modalIcon">🧴</div>
+            <h2 class="modal-title" id="modalTitle">اسم المنتج</h2>
+            <div class="modal-price" id="modalPrice">0 ل.س / 1 كغ</div>
+            <div class="modal-specs" id="modalSpecs">مواصفات المنتج هنا</div>
+
+            <div class="quantity-box">
+                <div class="quantity-top">
+                    <span class="quantity-label">الكمية (كيلوغرام):</span>
+                    <div class="quantity-controls">
+                        <button type="button" class="qty-btn" onclick="changeQuantity(-0.5)">-</button>
+                        <input type="number" id="qtyInput" class="qty-input" value="1" min="0.1" step="0.5" oninput="updateOrderSummary()">
+                        <button type="button" class="qty-btn" onclick="changeQuantity(0.5)">+</button>
+                    </div>
+                </div>
+                <div class="total-row">
+                    <span>مجموع هذا الصنف:</span>
+                    <span class="total-amount" id="totalAmountText">0 ل.س</span>
+                </div>
+            </div>
+
+            <button type="button" class="add-to-cart-btn" onclick="addCurrentProductToCart()">
+                🛒 إضافة إلى السلة
+            </button>
+
+            <button type="button" class="secondary-cart-btn" onclick="switchToCartFromProduct()">
+                عرض السلة وإتمام الطلب (<span id="modalCartCount">0</span>)
+            </button>
+
+            <div class="shamcash-box">
+                <div class="shamcash-header">
+                    <span class="shamcash-badge">💳 الدفع أونلاين — شام كاش (ShamCash)</span>
+                </div>
+
+                <div class="qr-wrapper" id="qrWrapperBox">
+                    <img id="shamcashQrImg" src="shamcash-qr.png" alt="باركود شام كاش" onclick="openQrZoom()">
+                </div>
+                <div class="qr-caption" id="qrCaptionText">اضغط على الباركود لتكبيره</div>
+
+                <div class="shamcash-account-row">
+                    <span class="shamcash-number" id="shamcashDisplay">4e3b03be512acc850c423e925b2e3558</span>
+                    <button type="button" class="copy-btn" id="copyShamcashBtn" onclick="copyShamcash()">نسخ الكود</button>
+                </div>
+
+                <p class="shamcash-note">يمكنك إضافة عدة منتجات إلى السلة أولاً، أو إرسال هذا الصنف مباشرة عبر واتساب بعد الدفع.</p>
+                <div class="receipt-alert">📸 ملاحظة مهمة: يرجى إرسال صورة إيصال الدفع على رقم الواتساب الخاص بالمحل (0945532519) لتأكيد الطلب.</div>
+            </div>
+
+            <a href="#" target="_blank" class="whatsapp-btn" id="whatsappOrderBtn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.49.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.12 1.02-2.41c.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+                </svg>
+                <span>إرسال هذا الصنف فقط عبر واتساب</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="cartModal" onclick="closeCartOnOutside(event)">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeCartModal()">×</button>
+            <div class="modal-icon">🛒</div>
+            <h2 class="modal-title">سلة المشتريات</h2>
+            <div class="modal-price" id="cartModalBadge">0 أصناف</div>
+
+            <div id="cartItemsContainer"></div>
+
+            <div class="cart-summary-box" id="cartSummaryBox" style="display: none;">
+                <div class="cart-summary-line">
+                    <span>عدد الأصناف:</span>
+                    <span id="cartItemsCountText">0</span>
+                </div>
+                <div class="cart-summary-line">
+                    <span>الوزن الإجمالي:</span>
+                    <span id="cartTotalWeightText">0 كغ</span>
+                </div>
+                <div class="cart-summary-line">
+                    <span>المجموع الكلي للطلب:</span>
+                    <span id="cartGrandTotalText">0 ل.س</span>
+                </div>
+            </div>
+
+            <div class="shamcash-box" id="cartShamcashSection" style="display: none;">
+                <div class="shamcash-header">
+                    <span class="shamcash-badge">💳 الدفع أونلاين — شام كاش (ShamCash)</span>
+                </div>
+
+                <div class="qr-wrapper">
+                    <img id="cartShamcashQrImg" src="shamcash-qr.png" alt="باركود شام كاش" onclick="openQrZoom()">
+                </div>
+                <div class="qr-caption">اضغط على الباركود لتكبيره</div>
+
+                <div class="shamcash-account-row">
+                    <span class="shamcash-number">4e3b03be512acc850c423e925b2e3558</span>
+                    <button type="button" class="copy-btn" id="copyCartShamcashBtn" onclick="copyShamcash('copyCartShamcashBtn')">نسخ الكود</button>
+                </div>
+
+                <p class="shamcash-note">حوّل المجموع الكلي للسلة عبر شام كاش، ثم اضغط على زر إرسال السلة كاملة عبر واتساب.</p>
+                <div class="receipt-alert">📸 ملاحظة مهمة: يرجى إرسال صورة إيصال الدفع على رقم الواتساب الخاص بالمحل (0945532519) لتأكيد الطلب.</div>
+            </div>
+
+            <a href="#" target="_blank" class="whatsapp-btn" id="whatsappCartBtn" style="display: none;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.49.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.12 1.02-2.41c.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+                </svg>
+                <span>إرسال السلة كاملة عبر واتساب</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="floating-cart-bar" id="floatingCartBar">
+        <div class="floating-cart-info">
+            <span class="floating-cart-title" id="floatingCartTitle">🛒 السلة: 0 أصناف</span>
+            <span class="floating-cart-sub" id="floatingCartSub">الإجمالي: 0 ل.س</span>
+        </div>
+        <button type="button" class="floating-cart-open-btn" onclick="openCartModal()">عرض السلة</button>
+    </div>
+
+    <div class="qr-zoom-overlay" id="qrZoomModal" onclick="closeQrZoomOnOutside(event)">
+        <div class="qr-zoom-box">
+            <img id="zoomedQrImg" src="shamcash-qr.png" alt="باركود شام كاش مكبّر">
+            <button type="button" class="qr-close-btn" onclick="closeQrZoom()">إغلاق</button>
+        </div>
+    </div>
+
+    <footer>
+        <h3>تواصل معنا واطلب الآن</h3>
+        <div class="footer-contact-info">واتساب: 0945532519 | التسعير بالكيلوغرام (1 كغ)</div>
+        <div class="social-links">
+            <a href="https://wa.me/963945532519" target="_blank" class="social-icon-btn btn-wa" aria-label="واتساب" title="واتساب (0945532519)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.49.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.12 1.02-2.41c.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+                </svg>
+            </a>
+
+            <a href="https://www.facebook.com/share/1E5JLoXWYw/?mibextid=wwXIfr" target="_blank" class="social-icon-btn btn-fb" aria-label="فيسبوك" title="فيسبوك">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                </svg>
+            </a>
+
+            <a href="#" target="_blank" class="social-icon-btn btn-ig" aria-label="إنستغرام" title="إنستغرام">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                </svg>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        const whatsappNumber = "963945532519";
+        const storeWhatsappDisplay = "0945532519";
+        const shamcashCopyCode = "4e3b03be512acc850c423e925b2e3558";
+        const shamcashQrImage = "shamcash-qr.png";
+        const floorScentsNote = " ملاحظة: يوجد عدة روائح من المعطرات (بالورد - رائحة الفا - ياسمين - عطر سعودي وغيرها حسب الموجود)، ويمكنك اختيار الرائحة المطلوبة ضمن رسالة الطلب على الواتساب.";
+
+        const greenGelSvg = `<svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="18" width="36" height="38" rx="8" fill="#16a34a"/>
+            <rect x="14" y="18" width="36" height="12" rx="4" fill="#22c55e"/>
+            <rect x="20" y="8" width="24" height="10" rx="3" fill="#15803d"/>
+            <ellipse cx="32" cy="39" rx="11" ry="8" fill="#dcfce7"/>
+            <circle cx="28" cy="37" r="2.2" fill="#16a34a"/>
+            <circle cx="35" cy="40" r="3" fill="#22c55e"/>
+            <path d="M44 10L45.5 13.5L49 15L45.5 16.5L44 20L42.5 16.5L39 15L42.5 13.5L44 10Z" fill="#4ade80"/>
+        </svg>`;
+
+        const products = [
+            {
+                name: "سائل جلي ليمون",
+                unitPrice: 120,
+                price: "120 ل.س / 1 كغ",
+                specs: "سائل جلي عالي الرغوة والتركيز لإزالة أصعب الدهون ومنح الأواني لمعاناً فائقاً مع نعومة على اليدين.",
+                icon: "🍽️"
+            },
+            {
+                name: "سائل جلي ليلك",
+                unitPrice: 120,
+                price: "120 ل.س / 1 كغ",
+                specs: "سائل جلي برائحة الليلك المنعشة ورغوة غنية لإزالة الدهون بفعالية والحفاظ على نعومة اليدين.",
+                icon: "🍽️"
+            },
+            {
+                name: "سائل جلي تفاح",
+                unitPrice: 120,
+                price: "120 ل.س / 1 كغ",
+                specs: "سائل جلي برائحة التفاح المنعشة لإزالة الدهون والأوساخ ومنح الصحون والأواني لمعاناً نظيفاً.",
+                icon: "🍽️"
+            },
+            {
+                name: "شامبو اوليفا",
+                unitPrice: 150,
+                price: "150 ل.س / 1 كغ",
+                specs: "شامبو اوليفا المغذي للشعر بخلاصة الزيتون، يمنح الشعر نعومة وانسيابية ولمعاناً صحياً.",
+                icon: "🧴"
+            },
+            {
+                name: "شامبو دوف",
+                unitPrice: 150,
+                price: "150 ل.س / 1 كغ",
+                specs: "شامبو دوف لترطيب الشعر وحمايته من الجفاف والتقصف بتركيبة لطيفة للاستخدام اليومي.",
+                icon: "🧴"
+            },
+            {
+                name: "شامبو هامول",
+                unitPrice: 150,
+                price: "150 ل.س / 1 كغ",
+                specs: "شامبو هامول المنعش لتنظيف فروة الرأس بعمق ومنح الشعر حيوية ورائحة عطرة تدوم.",
+                icon: "🧴"
+            },
+            {
+                name: "شامبو صانسيلك",
+                unitPrice: 150,
+                price: "150 ل.س / 1 كغ",
+                specs: "شامبو صانسيلك للعناية بالشعر وتنظيفه بفعالية ليمنح الشعر نعومة ولمعاناً وحيوية للاستخدام اليومي.",
+                icon: "🧴"
+            },
+            {
+                name: "شامبو بانتين",
+                unitPrice: 150,
+                price: "150 ل.س / 1 كغ",
+                specs: "شامبو بانتين لتقوية الشعر وتغذيته ومنحه مظهراً صحياً وانسيابية سهلة التصفيف.",
+                icon: "🧴"
+            },
+            {
+                name: "معطر ارضيات",
+                unitPrice: 140,
+                price: "140 ل.س / 1 كغ",
+                specs: "معطر ومطهر للأرضيات والأسطح برائحة زكية منعشة تدوم لساعات طويلة في المنزل." + floorScentsNote,
+                icon: "🌸"
+            },
+            {
+                name: "معطر ارضيات جل",
+                unitPrice: 140,
+                price: "140 ل.س / 1 كغ",
+                specs: "جل معطر ومنظف مركز للأرضيات والسيراميك، يجمع بين قوة التنظيف والرائحة الفواحة." + floorScentsNote,
+                icon: "✨"
+            },
+            {
+                name: "جل الساطع (العملاق)",
+                unitPrice: 190,
+                price: "190 ل.س / 1 كغ",
+                specs: "جل التنظيف العملاق متعدد الاستخدامات، فعال في إزالة البقع المستعصية وتلميع الحمامات والمطابخ.",
+                icon: greenGelSvg
+            },
+            {
+                name: "كلور",
+                unitPrice: 75,
+                price: "75 ل.س / 1 كغ",
+                specs: "مبيض ومطهر قوي لتعقيم الأسطح والحمامات وإزالة البقع الصعبة عن الملابس البيضاء.",
+                icon: "🧪"
+            },
+            {
+                name: "فلاش",
+                unitPrice: 70,
+                price: "70 ل.س / 1 كغ",
+                specs: "منظف ومزيل قوي للتكلسات والترسبات والاصفرار في الحمامات والسيراميك.",
+                icon: "⚡"
+            },
+            {
+                name: "مسحوق غسالات آلي",
+                unitPrice: 170,
+                price: "170 ل.س / 1 كغ",
+                specs: "مسحوق غسيل مخصص للغسالات الأوتوماتيكية، يحافظ على ألوان الملابس ويزيل البقع بكفاءة عالية.",
+                icon: "🧺"
+            },
+            {
+                name: "مسحوق غسالات آلي سائل",
+                unitPrice: 170,
+                price: "170 ل.س / 1 كغ",
+                specs: "سائل غسيل مركز للغسالات الأوتوماتيكية، يذوب بسرعة ولا يترك أي أثر على الأقمشة الداكنة والملونة.",
+                icon: "💧"
+            },
+            {
+                name: "قاشط دهون",
+                unitPrice: 100,
+                price: "100 ل.س / 1 كغ",
+                specs: "مزيل دهون فوري وفعال للأفران، الشفاطات، والأسطح الدهنية في المطبخ بدون عناء.",
+                icon: "🔥"
+            },
+            {
+                name: "معطر ملابس",
+                unitPrice: 160,
+                price: "160 ل.س / 1 كغ",
+                specs: "منعم ومعطر للأقمشة يمنح الملابس نعومة فائقة ورائحة عطرة ثابتة بعد الغسيل.",
+                icon: "👕"
+            },
+            {
+                name: "لوشن للجسم",
+                unitPrice: 160,
+                price: "160 ل.س / 1 كغ",
+                specs: "لوشن مرطب ومغذي للبشرة بتركيبة سريعة الامتصاص تمنح الجلد نعومة ورائحة جذابة.",
+                icon: "✨"
+            },
+            {
+                name: "بلسم",
+                unitPrice: 180,
+                price: "180 ل.س / 1 كغ",
+                specs: "بلسم مغذي لفك تشابك الشعر وتنعيمه وحمايته من الهيشان بعد الاستحمام.",
+                icon: "💆"
+            },
+            {
+                name: "كريم السلطان",
+                unitPrice: 180,
+                price: "180 ل.س / 1 كغ",
+                specs: "كريم لتنظيف الأواني المنزلية بقوة فعالة ومدمرة للدهون، يعيد اللمعان للأواني والقدور بسهولة.",
+                icon: "👑"
+            }
+        ];
+
+        const grid = document.getElementById("productsGrid");
+        const modal = document.getElementById("productModal");
+        const cartModal = document.getElementById("cartModal");
+        const qtyInput = document.getElementById("qtyInput");
+        let currentProduct = null;
+        let cart = [];
+        let toastTimer = null;
+
+        products.forEach((product) => {
+            const card = document.createElement("div");
+            card.className = "product-card";
+            card.innerHTML = `
+                <div class="product-icon">${product.icon}</div>
+                <div class="product-title">${product.name}</div>
+                <div class="product-price-tag">${product.price}</div>
+                <button class="view-btn">تحديد الوزن وإضافة للسلة</button>
+            `;
+            card.onclick = () => openModal(product);
+            grid.appendChild(card);
+        });
+
+        function showToast(text) {
+            const toast = document.getElementById("toastBanner");
+            toast.textContent = text;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2000);
+        }
+
+        function openModal(product) {
+            currentProduct = product;
+            qtyInput.value = 1;
+
+            document.getElementById("modalIcon").innerHTML = product.icon;
+            document.getElementById("modalTitle").textContent = product.name;
+            document.getElementById("modalPrice").textContent = product.price;
+            document.getElementById("modalSpecs").textContent = product.specs;
+            document.getElementById("shamcashDisplay").textContent = shamcashCopyCode;
+
+            const qrImg = document.getElementById("shamcashQrImg");
+            const zoomedImg = document.getElementById("zoomedQrImg");
+            qrImg.src = shamcashQrImage + "?t=" + Date.now();
+            zoomedImg.src = shamcashQrImage;
+
+            document.getElementById("copyShamcashBtn").textContent = "نسخ الكود";
+            document.getElementById("modalCartCount").textContent = cart.length;
+
+            updateOrderSummary();
+            modal.classList.add("active");
+        }
+
+        function openQrZoom() {
+            document.getElementById("zoomedQrImg").src = shamcashQrImage;
+            document.getElementById("qrZoomModal").classList.add("active");
+        }
+
+        function closeQrZoom() {
+            document.getElementById("qrZoomModal").classList.remove("active");
+        }
+
+        function closeQrZoomOnOutside(event) {
+            if (event.target === document.getElementById("qrZoomModal")) {
+                closeQrZoom();
+            }
+        }
+
+        function changeQuantity(delta) {
+            let currentQty = parseFloat(qtyInput.value);
+            if (isNaN(currentQty) || currentQty <= 0) {
+                currentQty = 1;
+            }
+            currentQty = Number((currentQty + delta).toFixed(2));
+            if (currentQty < 0.1) {
+                currentQty = 0.1;
+            }
+            qtyInput.value = currentQty;
+            updateOrderSummary();
+        }
+
+        function updateOrderSummary() {
+            if (!currentProduct) return;
+
+            let qty = parseFloat(qtyInput.value);
+            if (isNaN(qty) || qty <= 0) {
+                qty = 1;
+                qtyInput.value = 1;
+            }
+
+            const total = Math.round(currentProduct.unitPrice * qty);
+            const totalFormatted = `${total} ل.س`;
+            document.getElementById("totalAmountText").textContent = totalFormatted;
+
+            const message = encodeURIComponent(
+                `مرحباً مركز السعادة للمنظفات، أود طلب المنتج:\n• المنتج: ${currentProduct.name}\n• سعر الكيلو: ${currentProduct.price}\n• الكمية: ${qty} كغ\n• المجموع: ${totalFormatted}\n• الدفع عبر شام كاش:\n${shamcashCopyCode}\n\nملاحظة: سأقوم بإرسال صورة إيصال الدفع على رقم الواتساب الخاص بالمحل (${storeWhatsappDisplay}).`
+            );
+            document.getElementById("whatsappOrderBtn").href = `https://wa.me/${whatsappNumber}?text=${message}`;
+        }
+
+        function addCurrentProductToCart() {
+            if (!currentProduct) return;
+
+            let qty = parseFloat(qtyInput.value);
+            if (isNaN(qty) || qty <= 0) {
+                qty = 1;
+            }
+            qty = Number(qty.toFixed(2));
+
+            const existingIndex = cart.findIndex(item => item.name === currentProduct.name);
+            if (existingIndex > -1) {
+                cart[existingIndex].qty = Number((cart[existingIndex].qty + qty).toFixed(2));
+            } else {
+                cart.push({
+                    name: currentProduct.name,
+                    unitPrice: currentProduct.unitPrice,
+                    icon: currentProduct.icon,
+                    qty: qty
+                });
+            }
+
+            renderCartUI();
+            document.getElementById("modalCartCount").textContent = cart.length;
+            showToast(`تمت إضافة "${currentProduct.name}" (${qty} كغ) إلى السلة ✓`);
+        }
+
+        function switchToCartFromProduct() {
+            closeModal();
+            openCartModal();
+        }
+
+        function openCartModal() {
+            renderCartUI();
+            cartModal.classList.add("active");
+        }
+
+        function closeCartModal() {
+            cartModal.classList.remove("active");
+        }
+
+        function closeCartOnOutside(event) {
+            if (event.target === cartModal) {
+                closeCartModal();
+            }
+        }
+
+        function updateCartItemQty(index, delta) {
+            if (!cart[index]) return;
+            let nextQty = Number((cart[index].qty + delta).toFixed(2));
+            if (nextQty <= 0) {
+                removeCartItem(index);
+                return;
+            }
+            cart[index].qty = nextQty;
+            renderCartUI();
+        }
+
+        function setCartItemQty(index, value) {
+            if (!cart[index]) return;
+            let parsed = parseFloat(value);
+            if (isNaN(parsed) || parsed <= 0) {
+                return;
+            }
+            cart[index].qty = Number(parsed.toFixed(2));
+            renderCartUI();
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            renderCartUI();
+        }
+
+        function renderCartUI() {
+            const headerCount = document.getElementById("headerCartCount");
+            const modalCartCount = document.getElementById("modalCartCount");
+            const cartModalBadge = document.getElementById("cartModalBadge");
+            const floatingBar = document.getElementById("floatingCartBar");
+            const floatingTitle = document.getElementById("floatingCartTitle");
+            const floatingSub = document.getElementById("floatingCartSub");
+            const itemsContainer = document.getElementById("cartItemsContainer");
+            const summaryBox = document.getElementById("cartSummaryBox");
+            const shamcashSection = document.getElementById("cartShamcashSection");
+            const whatsappCartBtn = document.getElementById("whatsappCartBtn");
+
+            headerCount.textContent = cart.length;
+            modalCartCount.textContent = cart.length;
+            cartModalBadge.textContent = `${cart.length} ${cart.length === 1 ? "صنف" : "أصناف"}`;
+
+            if (cart.length === 0) {
+                floatingBar.classList.remove("active");
+                itemsContainer.innerHTML = `<div class="cart-empty-state">السلة فارغة حالياً — اختر أي منتج وأضفه إلى السلة للبدء بطلبك.</div>`;
+                summaryBox.style.display = "none";
+                shamcashSection.style.display = "none";
+                whatsappCartBtn.style.display = "none";
+                return;
+            }
+
+            let totalWeight = 0;
+            let grandTotal = 0;
+
+            itemsContainer.innerHTML = `<div class="cart-items-list">` + cart.map((item, idx) => {
+                const subtotal = Math.round(item.unitPrice * item.qty);
+                totalWeight = Number((totalWeight + item.qty).toFixed(2));
+                grandTotal += subtotal;
+
+                return `
+                    <div class="cart-item-card">
+                        <div class="cart-item-top">
+                            <span class="cart-item-name">${item.name} (${item.unitPrice} ل.س/كغ)</span>
+                            <button type="button" class="cart-remove-btn" onclick="removeCartItem(${idx})">حذف</button>
+                        </div>
+                        <div class="cart-item-bottom">
+                            <div class="quantity-controls">
+                                <button type="button" class="qty-btn" onclick="updateCartItemQty(${idx}, -0.5)">-</button>
+                                <input type="number" class="qty-input" value="${item.qty}" min="0.1" step="0.5" onchange="setCartItemQty(${idx}, this.value)">
+                                <button type="button" class="qty-btn" onclick="updateCartItemQty(${idx}, 0.5)">+</button>
+                            </div>
+                            <span class="cart-item-subtotal">${subtotal} ل.س</span>
+                        </div>
+                    </div>
+                `;
+            }).join("") + `</div>`;
+
+            const grandTotalFormatted = `${grandTotal} ل.س`;
+            document.getElementById("cartItemsCountText").textContent = `${cart.length}`;
+            document.getElementById("cartTotalWeightText").textContent = `${totalWeight} كغ`;
+            document.getElementById("cartGrandTotalText").textContent = grandTotalFormatted;
+
+            floatingTitle.textContent = `🛒 السلة: ${cart.length} ${cart.length === 1 ? "صنف" : "أصناف"} (${totalWeight} كغ)`;
+            floatingSub.textContent = `الإجمالي: ${grandTotalFormatted}`;
+            floatingBar.classList.add("active");
+
+            summaryBox.style.display = "block";
+            shamcashSection.style.display = "block";
+            whatsappCartBtn.style.display = "flex";
+
+            const linesText = cart.map((item, i) => {
+                const sub = Math.round(item.unitPrice * item.qty);
+                return `${i + 1}. ${item.name} — ${item.qty} كغ × ${item.unitPrice} ل.س = ${sub} ل.س`;
+            }).join("\n");
+
+            const cartMessage = encodeURIComponent(
+                `مرحباً مركز السعادة للمنظفات، أود إرسال طلب السلة التالية:\n\n${linesText}\n\n• عدد الأصناف: ${cart.length}\n• الوزن الإجمالي: ${totalWeight} كغ\n• المجموع الكلي: ${grandTotalFormatted}\n• الدفع عبر شام كاش:\n${shamcashCopyCode}\n\nملاحظة: سأقوم بإرسال صورة إيصال الدفع على رقم الواتساب الخاص بالمحل (${storeWhatsappDisplay}).`
+            );
+            whatsappCartBtn.href = `https://wa.me/${whatsappNumber}?text=${cartMessage}`;
+        }
+
+        function copyShamcash(buttonId = "copyShamcashBtn") {
+            const btn = document.getElementById(buttonId);
+            const onCopied = () => {
+                if (!btn) return;
+                btn.textContent = "تم النسخ ✓";
+                setTimeout(() => { btn.textContent = "نسخ الكود"; }, 2000);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shamcashCopyCode).then(onCopied);
+            } else {
+                const tempInput = document.createElement("input");
+                tempInput.value = shamcashCopyCode;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                onCopied();
+            }
+        }
+
+        function closeModal() {
+            modal.classList.remove("active");
+        }
+
+        function closeModalOnOutside(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
